@@ -1,0 +1,388 @@
+@import url('./Global.css');
+
+.mis-reservas-container {
+  min-height: calc(100vh - 70px);
+  background: linear-gradient(135deg, var(--light-blue) 0%, var(--light-red) 100%);
+  padding: 30px 20px;
+}
+
+.mis-reservas-header {
+  text-align: center;
+  margin-bottom: 40px;
+  animation: fadeIn 0.6s ease-out;
+}
+
+.mis-reservas-header h1 {
+  color: var(--primary-red);
+  font-size: 2.5em;
+  margin-bottom: 10px;
+  font-weight: bold;
+}
+
+.mis-reservas-header p {
+  color: var(--gray-700);
+  font-size: 1.2em;
+}
+
+.mis-reservas-loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 50vh;
+  font-size: 1.5em;
+  color: var(--primary-blue);
+}
+
+.no-reservas {
+  background: var(--white);
+  padding: 60px 40px;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+  max-width: 500px;
+  margin: 0 auto;
+  animation: fadeIn 0.8s ease-out;
+}
+
+.no-reservas-icon {
+  font-size: 5em;
+  margin-bottom: 20px;
+  opacity: 0.6;
+}
+
+.no-reservas h3 {
+  color: var(--primary-blue);
+  font-size: 1.8em;
+  margin-bottom: 15px;
+  font-weight: bold;
+}
+
+.no-reservas p {
+  color: var(--gray-700);
+  font-size: 1.1em;
+  margin-bottom: 30px;
+}
+
+.reservas-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  gap: 25px;
+  margin-bottom: 50px;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.reserva-card {
+  background: var(--white);
+  border-radius: 20px;
+  padding: 25px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  animation: fadeIn 0.8s ease-out;
+  position: relative;
+  overflow: hidden;
+}
+
+.reserva-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--primary-red), var(--primary-blue));
+}
+
+.reserva-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+.reserva-card.futura {
+  border-left: 5px solid var(--success);
+}
+
+.reserva-card.hoy {
+  border-left: 5px solid var(--warning);
+}
+
+.reserva-card.pasada {
+  border-left: 5px solid var(--gray-500);
+}
+
+.reserva-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.cancha-info h3 {
+  color: var(--primary-red);
+  font-size: 1.5em;
+  margin-bottom: 5px;
+  font-weight: bold;
+}
+
+.cancha-nombre {
+  color: var(--gray-700);
+  font-size: 0.9em;
+  margin: 0;
+  font-weight: 500;
+}
+
+.estado-badge {
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 0.85em;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.estado-badge.futura {
+  background-color: #F0FDF4;
+  color: var(--success);
+  border: 1px solid var(--success);
+}
+
+.estado-badge.hoy {
+  background-color: #FFFBEB;
+  color: var(--warning);
+  border: 1px solid var(--warning);
+}
+
+.estado-badge.pasada {
+  background-color: var(--gray-100);
+  color: var(--gray-500);
+  border: 1px solid var(--gray-500);
+}
+
+.reserva-details {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.detail-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.detail-icon {
+  font-size: 1.5em;
+  width: 30px;
+  text-align: center;
+}
+
+.detail-item div strong {
+  color: var(--primary-blue);
+  font-size: 0.9em;
+  display: block;
+  margin-bottom: 2px;
+}
+
+.detail-item div p {
+  color: var(--gray-700);
+  margin: 0;
+  font-weight: 500;
+}
+
+.reserva-actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.reserva-completada {
+  color: var(--success);
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.reserva-hoy {
+  color: var(--warning);
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+}
+
+.btn-danger {
+  background-color: var(--error);
+  color: var(--white);
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-danger:hover {
+  background-color: #DC2626;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(239, 68, 68, 0.3);
+}
+
+.reservas-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 25px;
+  max-width: 800px;
+  margin: 0 auto;
+  animation: fadeIn 1.2s ease-out;
+}
+
+.stat {
+  background: var(--white);
+  padding: 25px;
+  border-radius: 15px;
+  text-align: center;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.stat:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+}
+
+.stat h3 {
+  color: var(--primary-red);
+  font-size: 2.5em;
+  margin-bottom: 10px;
+  font-weight: bold;
+}
+
+.stat p {
+  color: var(--gray-700);
+  margin: 0;
+  font-weight: 500;
+}
+
+.error-message {
+  background-color: #FEF2F2;
+  color: var(--error);
+  padding: 15px 20px;
+  border-radius: 12px;
+  border-left: 4px solid var(--error);
+  margin-bottom: 20px;
+  font-weight: 500;
+  text-align: center;
+  animation: shake 0.5s ease-in-out;
+}
+
+.success-message {
+  background-color: #F0FDF4;
+  color: var(--success);
+  padding: 15px 20px;
+  border-radius: 12px;
+  border-left: 4px solid var(--success);
+  margin-bottom: 20px;
+  font-weight: 500;
+  text-align: center;
+  animation: slideDown 0.5s ease-out;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .mis-reservas-container {
+    padding: 20px 15px;
+  }
+  
+  .mis-reservas-header h1 {
+    font-size: 2em;
+  }
+  
+  .reservas-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  
+  .reserva-card {
+    padding: 20px;
+  }
+  
+  .reserva-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  
+  .detail-item {
+    gap: 12px;
+  }
+  
+  .detail-icon {
+    font-size: 1.3em;
+    width: 25px;
+  }
+  
+  .no-reservas {
+    padding: 40px 25px;
+    margin: 0 10px;
+  }
+  
+  .no-reservas-icon {
+    font-size: 4em;
+  }
+}
+
+@media (max-width: 480px) {
+  .mis-reservas-header h1 {
+    font-size: 1.8em;
+  }
+  
+  .mis-reservas-header p {
+    font-size: 1em;
+  }
+  
+  .reserva-card {
+    padding: 15px;
+  }
+  
+  .cancha-info h3 {
+    font-size: 1.3em;
+  }
+  
+  .detail-item {
+    gap: 10px;
+  }
+  
+  .reservas-stats {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+  
+  .stat {
+    padding: 20px;
+  }
+  
+  .stat h3 {
+    font-size: 2em;
+  }
+}
